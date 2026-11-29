@@ -19,6 +19,7 @@
         <noscript><button type="submit" class="button button-secondary">{% trans "Choose" %}</button></noscript>
       </form>
       {% if source %}
+        {# nosemgrep: django-no-csrf-token -- the form has {% csrf_token %} on the next line #}
         <form method="post" class="supertext-files-export">
           {% csrf_token %}
           <input type="hidden" name="action" value="export">
@@ -55,6 +56,7 @@
         {% endfor %}
       </ul>
     {% endif %}
+    {# nosemgrep: template-translate-as-no-escape -- used only inside an attribute with {{ }}, which escapes it #}
     {% trans "The file is too large (at most 10 MB)." as too_large %}
     <form method="post" enctype="multipart/form-data" class="supertext-files-import" data-max-upload="{{ max_upload }}" data-too-large="{{ too_large }}">
       {% csrf_token %}

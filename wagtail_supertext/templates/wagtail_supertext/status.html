@@ -7,10 +7,12 @@
     {% if not active %}
       <div class="help-block help-warning">
         {% icon name="warning" %}
+        {# nosemgrep: template-blocktranslate-no-escape -- blocktrans escapes its variables; the markup is our own #}
         <p>{% blocktrans trimmed %}Supertext is not the machine translator of this site. Set <code>WAGTAILLOCALIZE_MACHINE_TRANSLATOR</code> to <code>wagtail_supertext.SupertextTranslator</code> (see the installation guide).{% endblocktrans %}</p>
       </div>
     {% endif %}
     <dl class="supertext-config">
+      {# nosemgrep: template-translate-as-no-escape -- a plain {% trans %} label with no variables #}
       <dt>{% trans "API key" %}</dt>
       <dd>
         {% if options.api_key %}
@@ -18,6 +20,7 @@
         {% else %}
           <strong>{% trans "Missing" %}</strong>
         {% endif %}
+        {# nosemgrep: template-blocktranslate-no-escape -- blocktrans escapes its variables; the markup is our own #}
         <p class="help">{% blocktrans trimmed %}No Supertext account yet? <a href="{{ signup_url }}" target="_blank" rel="noopener">Create one at supertext.com</a>. Generate your API key at <a href="{{ api_key_url }}" target="_blank" rel="noopener">supertext.com → Integrations → API</a> (requires the Admin role), then set it as the <code>SUPERTEXT_API_KEY</code> environment variable.{% endblocktrans %}</p>
       </dd>
       <dt>{% trans "API" %}</dt>
@@ -30,6 +33,7 @@
       <dd>
         {% if check %}
           <span class="supertext-check supertext-check--{% if check.status == "ok" %}ok{% else %}fail{% endif %}">{{ check_message }}</span>
+          {# nosemgrep: template-blocktranslate-no-escape -- blocktrans escapes its variables; the markup is our own #}
           {% if check_time %}<p class="help">{% with time=check_time|date:"DATETIME_FORMAT" %}{% blocktrans trimmed %}Checked on {{ time }}{% endblocktrans %}{% endwith %}</p>{% endif %}
         {% else %}
           {% trans "Not checked yet. Use Test connection." %}
@@ -47,8 +51,10 @@
     <p><strong>{% if reports_enabled %}{% trans "On" %}{% else %}{% trans "Off" %}{% endif %}</strong>
       {% if reports_source == "environment" %}({% trans "SUPERTEXT_VERSION_REPORTS environment variable" %}){% elif reports_source == "settings" %}({% trans "VERSION_REPORTS option" %}){% endif %}</p>
     <p class="help">{% trans "Sends the site URL and the versions of this plugin, the CMS and the runtime to Supertext when you save these settings and after an update, so Supertext support can see which version you run. No content, no API key and no personal data are sent." %}</p>
+    {# nosemgrep: template-blocktranslate-no-escape -- blocktrans escapes its variables; the markup is our own #}
     <p class="help">{% blocktrans trimmed %}Turn it off with <code>"VERSION_REPORTS": False</code> in the <code>OPTIONS</code> or the environment variable <code>SUPERTEXT_VERSION_REPORTS=0</code>.{% endblocktrans %}</p>
     {% if reports_enabled %}
+      {# nosemgrep: template-blocktranslate-no-escape -- blocktrans escapes its variables; the markup is our own #}
       <p class="help">{% if ping_url %}{% trans "Ping endpoint:" %} <code>{{ ping_url }}</code>{% else %}{% blocktrans trimmed %}The ping endpoint isn't installed: add <code>path("supertext/", include("wagtail_supertext.urls"))</code> to your <code>urls.py</code> (see the installation guide).{% endblocktrans %}{% endif %}</p>
     {% endif %}
     <form method="post" data-supertext-send-configuration>
@@ -63,6 +69,7 @@
     <h2 class="w-h3">{% trans "Languages" %}</h2>
     <p class="help">{% trans "Choose the Supertext language for each locale. The same choice is used when the locale is the source language. The suggested language is preselected; a locale without a suggestion can't be translated until you choose one." %}</p>
     <p class="help">{% trans "Translation review: translations into this locale go through Supertext's review service, so reviewers can check and correct them on the website with the Supertext Localization Review extension. Their corrections are used the next time the page is translated." %}</p>
+    {# nosemgrep: template-blocktranslate-no-escape -- blocktrans escapes its variables; the markup is our own #}
     <p class="help">{% blocktrans trimmed %}For automated setups, <code>code</code>, <code>politeness</code> and <code>review</code> in the <code>LANGUAGES</code> option override the choice made here (see the installation guide).{% endblocktrans %}</p>
     <form method="post" class="supertext-languages">
       {% csrf_token %}

@@ -246,6 +246,7 @@ def ping(request):
     400 for a bad challenge, 404 while version reports are off.
     """
     status, headers, body = reporting.ping(request.GET.get("challenge"))
+    # nosemgrep: direct-use-of-httpresponse -- Plugin Health's JSON answer with its own Content-Type and nosniff; the challenge is validated there
     response = HttpResponse(body, status=status)
     for name, value in headers.items():
         response[name] = value

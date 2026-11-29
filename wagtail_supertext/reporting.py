@@ -25,7 +25,7 @@ from django.conf import settings
 from django.db import close_old_connections
 from django.urls import NoReverseMatch, reverse
 from django.utils.dateparse import parse_datetime
-from django.utils.html import format_html
+from django.utils.html import conditional_escape, format_html
 from django.utils.safestring import mark_safe
 from django.utils.translation import gettext as _
 
@@ -302,13 +302,15 @@ def check_message(check: KeyCheck | None) -> str:
             "Supertext rejected the API key. Check that you copied the whole key, or generate a new one at "
             "%(api_key_link)s (requires the Admin role). No Supertext account yet? Create one at %(signup_link)s."
         )
-        return mark_safe(text % links)
+        # nosemgrep: avoid-mark-safe -- the message is escaped first; only our own two format_html links are added
+        return mark_safe(conditional_escape(text) % links)
     if check.status == "missing":
         text = _(
             "No API key is set yet. No Supertext account yet? Create one at %(signup_link)s. "
             "Generate your API key at %(api_key_link)s (requires the Admin role)."
         )
-        return mark_safe(text % links)
+        # nosemgrep: avoid-mark-safe -- the message is escaped first; only our own two format_html links are added
+        return mark_safe(conditional_escape(text) % links)
     if check.status == "unreachable":
         return _("The API key couldn't be checked because Supertext can't be reached. The settings are saved; check again later.")
     status = check.http_status or check.error_code or "?"

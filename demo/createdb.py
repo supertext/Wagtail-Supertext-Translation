@@ -26,5 +26,6 @@ for attempt in range(20):
 
 with conn:
     if not conn.execute("SELECT 1 FROM pg_database WHERE datname = %s", (name,)).fetchone():
+        # nosemgrep: formatted-sql-query, sqlalchemy-execute-raw-query -- a database name checked against [a-z_][a-z0-9_]* above (identifiers can't be parameters)
         conn.execute(f'CREATE DATABASE "{name}"')
         print(f"Created database {name}")
