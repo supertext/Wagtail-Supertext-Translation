@@ -1,6 +1,6 @@
 """Version reports to the Supertext Commando Center, the automatic API key check and the ping endpoint.
 
-Protocol: Commando-Center-Supertext-Translation → docs/DEVELOPER.md → *Report protocol*.
+Protocol: PluginHealth-Supertext-Translation → docs/DEVELOPER.md → *Report protocol*.
 Supertext Plugin Health (``_vendor/plugin_health``) implements it (``InstallationReporter``,
 ``ping_response()``, ``reports_enabled()``) with the SDK's ``check_api_key()`` as the key check;
 this module only gives them what Wagtail knows: the site URL, the

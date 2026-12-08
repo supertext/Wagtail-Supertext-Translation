@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Copies Supertext Plugin Health (Python) into PKG/_vendor/plugin_health (import it as
-# PKG._vendor.plugin_health). Source: https://github.com/Supertext/Commando-Center-Supertext-Translation
+# PKG._vendor.plugin_health). Source: https://github.com/Supertext/PluginHealth-Supertext-Translation
 # (plugin-health/python).
 #
 #   scripts/vendor-plugin-health.sh [commit-or-branch]                 (default: main)
@@ -17,7 +17,7 @@ trap 'rm -rf "$work"' EXIT
 if [ -n "${PLUGIN_HEALTH_DIR:-}" ]; then
   src="$(cd "$PLUGIN_HEALTH_DIR" && pwd)"
 else
-  git clone -q https://github.com/Supertext/Commando-Center-Supertext-Translation "$work/center"
+  git clone -q https://github.com/Supertext/PluginHealth-Supertext-Translation "$work/center"
   git -C "$work/center" checkout -q "$ref"
   src="$work/center"
 fi
@@ -39,6 +39,6 @@ fi
 cp "$src/plugin-health/python/LICENSE" "$dest/LICENSE"
 [ -f "$pkg/_vendor/__init__.py" ] || printf '"""Third-party code shipped with this package (see each folder\x27s SOURCE)."""\n' > "$pkg/_vendor/__init__.py"
 printf '%s\n' "$commit" > "$dest/COMMIT"
-printf '# Supertext Plugin Health (bundled copy)\n\nPython part of [Supertext Plugin Health](https://github.com/Supertext/Commando-Center-Supertext-Translation/tree/main/plugin-health),\nversion %s, commit `%s`, imported as `%s._vendor.plugin_health`.\n\nDon\x27t edit these files: fix it in Commando-Center-Supertext-Translation/plugin-health, then run `scripts/vendor-plugin-health.sh`.\n' "$version" "$commit" "$pkg" > "$dest/README.md"
+printf '# Supertext Plugin Health (bundled copy)\n\nPython part of [Supertext Plugin Health](https://github.com/Supertext/PluginHealth-Supertext-Translation/tree/main/plugin-health),\nversion %s, commit `%s`, imported as `%s._vendor.plugin_health`.\n\nDon\x27t edit these files: fix it in PluginHealth-Supertext-Translation/plugin-health, then run `scripts/vendor-plugin-health.sh`.\n' "$version" "$commit" "$pkg" > "$dest/README.md"
 printf '%s\n' "$version" > "$dest/VERSION"
 echo "$dest: Supertext Plugin Health (Python) $version from commit $commit"
