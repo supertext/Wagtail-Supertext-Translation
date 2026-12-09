@@ -1,5 +1,7 @@
 # Supertext Translation for Wagtail
 
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17916/badge)](https://www.bestpractices.dev/projects/17916)
+
 Translate Wagtail pages and snippets with **Supertext AI**, right inside [wagtail-localize](https://wagtail-localize.org/), Wagtail's translation editor.
 
 Open a page, choose **Translate this page**, pick the languages, and click **Translate with Supertext** in the translation editor. Every missing string of the page is translated in one request per language; you review, adjust and publish as usual.
@@ -129,6 +131,8 @@ Supertext offers AI and professional translation plugins for these systems:
 ## Support
 
 Questions, problems or ideas? Use the [Supertext support form](https://integrations.supertext.com/en/support?platform=wagtail): describe what happened and you get an answer by email, in your language. Requests are tracked as issues in this repository, without your name and email address. Developers are welcome to open issues and pull requests here directly. Security issues: see [SECURITY.md](SECURITY.md).
+
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
