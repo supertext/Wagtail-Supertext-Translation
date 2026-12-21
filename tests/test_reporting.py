@@ -31,7 +31,7 @@ def test_first_admin_request_reports_installed(admin, center):
     (report,) = center.reports
     assert report["event"] == "installed"
     assert report["site_url"] == "http://testserver"
-    assert report["plugin"] == {"name": "Wagtail-Supertext-Translation", "version": __version__}
+    assert report["plugin"] == {"name": "wagtail-supertext-translation", "version": __version__}
     assert report["system"]["name"] == "Wagtail" and report["runtime"]["name"] == "Python"
     assert report["sdk_version"] == "0.7.0"
     assert report["api_key_configured"] is True and report["api_key_check"]["status"] == "ok"
@@ -153,7 +153,7 @@ def test_storage_failure_never_breaks(admin, monkeypatch):
 def test_ping_endpoint(client):
     response = client.get(f"/supertext/ping?challenge={CHALLENGE}")
     assert response.status_code == 200
-    assert json.loads(response.content) == {"ok": True, "plugin": "Wagtail-Supertext-Translation", "challenge": CHALLENGE}
+    assert json.loads(response.content) == {"ok": True, "plugin": "wagtail-supertext-translation", "challenge": CHALLENGE}
     assert response["Content-Type"] == "application/json" and response["Cache-Control"] == "no-store"
     assert client.get("/supertext/ping?challenge=<script>").status_code == 400
     assert client.get("/supertext/ping").status_code == 400

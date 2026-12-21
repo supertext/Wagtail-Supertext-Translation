@@ -81,7 +81,7 @@ jobs:
           echo "$reports"
           grep -q '"event":"installed"' <<< "$reports"
           grep -q '"event":"check"' <<< "$reports"
-          grep -q '"name":"Wagtail-Supertext-Translation"' <<< "$reports"
+          grep -q '"name":"wagtail-supertext-translation"' <<< "$reports"
           grep -q '"url":"http://localhost:8000/supertext/ping"' <<< "$reports"
           if grep -qF ci-key <<< "$reports"; then echo "API key in a report"; exit 1; fi
           python manage.py shell -c "
@@ -89,7 +89,7 @@ jobs:
           from django.test import Client
           r = Client().get('/supertext/ping?challenge=abcdefghijklmnop0123')
           assert r.status_code == 200 and r['Cache-Control'] == 'no-store', r
-          assert json.loads(r.content) == {'ok': True, 'plugin': 'Wagtail-Supertext-Translation', 'challenge': 'abcdefghijklmnop0123'}
+          assert json.loads(r.content) == {'ok': True, 'plugin': 'wagtail-supertext-translation', 'challenge': 'abcdefghijklmnop0123'}
           assert Client().get('/supertext/ping?challenge=bad').status_code == 400
           "
       - name: Translate the sample article into German

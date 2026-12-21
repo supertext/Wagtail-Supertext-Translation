@@ -46,6 +46,10 @@ from ._vendor.supertext import SDK_VERSION
 from ._vendor.supertext import v1 as sdk
 from .client import API_KEY_URL, PLUGIN_NAME, SIGNUP_URL, RequestsTransport, user_agent
 
+#: The plugin's slug for Supertext Plugin Health: its GitHub repository name in lower case
+#: (integrations-demo-assets → DEMOS.md). PLUGIN_NAME stays the name in the User-Agent.
+PLUGIN_SLUG = "wagtail-supertext-translation"
+
 logger = logging.getLogger(__name__)
 
 STATE_KEY = "reporter"
@@ -142,7 +146,7 @@ def reporter(options, request=None, languages: list[dict] | None = None) -> Inst
         **extra,
         enabled=options.reports_enabled,
         site_url=url,
-        plugin=NameVersion(PLUGIN_NAME, __version__),
+        plugin=NameVersion(PLUGIN_SLUG, __version__),
         system=NameVersion("Wagtail", wagtail.__version__),
         sdk_version=SDK_VERSION,
         callback_url=callback_url(url),
@@ -280,7 +284,7 @@ def ping(challenge) -> tuple[int, dict[str, str], str]:
         enabled = conf.load().reports_enabled
     except Exception:
         enabled = False
-    response = ping_response(challenge if isinstance(challenge, str) else None, PLUGIN_NAME, enabled)
+    response = ping_response(challenge if isinstance(challenge, str) else None, PLUGIN_SLUG, enabled)
     return response.status, dict(response.headers), response.body
 
 
