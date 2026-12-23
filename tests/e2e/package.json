@@ -8,7 +8,7 @@
     "live": "node live.mjs"
   },
   "dependencies": {
-    "pg": "^8.16.0",
-    "playwright": "^1.66.0"
+    "pg": "^8.23.1",
+    "playwright": "^1.66.1"
   }
 }

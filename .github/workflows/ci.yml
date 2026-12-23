@@ -72,7 +72,8 @@ jobs:
           python createdb.py
           python manage.py migrate --noinput -v 0
           python manage.py demo_setup
-          python manage.py demo_setup | grep -c "left unchanged" | grep -q 2
+          out=$(python manage.py demo_setup)
+          [ "$(grep -c "left unchanged" <<< "$out")" = 2 ]
           python manage.py supertext_check
       - name: Version report and ping endpoint (stand-in center)
         working-directory: demo
